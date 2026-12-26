@@ -58,8 +58,10 @@ scene.add(starMesh);
 
 camera.position.z = 20;
 
-let mouseX = 0;
-let mouseY = 0;
+let autoRotX = 0;
+let autoRotY = 0;
+let parallaxX = 0;
+let parallaxY = 0;
 let targetX = 0;
 let targetY = 0;
 
@@ -71,19 +73,25 @@ document.addEventListener('mousemove', (event) => {
     targetY = (event.clientY - windowHalfY) * 0.0003;
 }, { passive: true });
 
-const clock = new THREE.Clock();
 let isTabVisible = true;
+let isPreloaderDone = !document.body.classList.contains('preloader-active');
 let animationFrameId = null;
 
 function animate() {
-    if (!isTabVisible) return;
+    if (!isTabVisible || !isPreloaderDone) {
+        animationFrameId = null;
+        return;
+    }
 
-    starMesh.rotation.y += 0.00015;
-    starMesh.rotation.x += 0.00008;
+    autoRotY += 0.00015;
+    autoRotX += 0.00008;
 
-    // Smooth subtle parallax easing
-    starMesh.rotation.y += (targetX - (starMesh.rotation.y % 1)) * 0.05;
-    starMesh.rotation.x += (targetY - (starMesh.rotation.x % 1)) * 0.05;
+    // Smooth parallax easing decoupled from auto-rotation (no modulo wrap jump)
+    parallaxX += (targetX - parallaxX) * 0.05;
+    parallaxY += (targetY - parallaxY) * 0.05;
+
+    starMesh.rotation.y = autoRotY + parallaxX;
+    starMesh.rotation.x = autoRotX + parallaxY;
 
     renderer.render(scene, camera);
     animationFrameId = requestAnimationFrame(animate);
@@ -92,16 +100,26 @@ function animate() {
 // ── Pause rendering when tab is hidden to save GPU/battery ──
 document.addEventListener('visibilitychange', () => {
     isTabVisible = !document.hidden;
-    if (isTabVisible) {
-        clock.start();
+    if (isTabVisible && isPreloaderDone && !animationFrameId) {
         animate();
-    } else if (animationFrameId) {
+    } else if (!isTabVisible && animationFrameId) {
         cancelAnimationFrame(animationFrameId);
         animationFrameId = null;
     }
 });
 
-animate();
+// ── Wait to run continuous WebGL frames until preloader starts exiting ──
+if (isPreloaderDone) {
+    animate();
+} else {
+    renderer.render(scene, camera);
+    window.addEventListener('preloaderComplete', () => {
+        isPreloaderDone = true;
+        if (isTabVisible && !animationFrameId) {
+            animate();
+        }
+    }, { once: true });
+}
 
 window.addEventListener('resize', () => {
     windowHalfX = window.innerWidth / 2;

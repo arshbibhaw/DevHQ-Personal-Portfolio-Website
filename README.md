@@ -89,11 +89,11 @@ Located in `api/submit.js`:
 
 | Project | Category | Tech Stack | Link |
 | :--- | :--- | :--- | :--- |
+| **PRISM** | Institutional Platform (IIIT Kota) | React, TypeScript, Supabase, Tailwind CSS, Python 3.12 | [Live App](https://prism-iiitk.pages.dev) \| [System Docs](https://aakarsh-devhq.vercel.app/#projects) |
 | **Nyaya Saathi** | Legal Tech / AI Platform | React.js, FastAPI, Python, Gemini AI, TailwindCSS | [Live App](https://nyaayasaathi.vercel.app) \| [GitHub](https://github.com/arshbibhaw/Nyaya-Saathi) |
-| **IIIT Kernel** | Official Club Platform | HTML5, CSS3, JavaScript, Vercel | [Live Website](https://iiit-kernel.vercel.app) \| [GitHub](https://github.com/arshbibhaw/IIIT-Kernel-2K25-Website) |
+| **IIIT Kernel** | Official Club Platform | HTML5, CSS3, JavaScript, Vercel | [Live Website](https://kernel.techknowcouncil.com) \| [GitHub](https://github.com/arshbibhaw/IIIT-Kernel-2K25-Website) |
 | **DevHQ** | 3D Interactive Portfolio | Three.js, GSAP 3, WebGL, Node.js, Resend API | [Live Portfolio](https://aakarsh-devhq.vercel.app/) \| [GitHub](https://github.com/arshbibhaw/DevHQ-Personal-Portfolio-Website) |
-| **TruCheck** | Browser Security Extension | JavaScript, Chrome Extensions API, Safe Browsing, HIBP | [Docs](https://github.com/arshbibhaw/TruCheck-Browser-Security-Extension#readme) \| [GitHub](https://github.com/arshbibhaw/TruCheck-Browser-Security-Extension) |
-| **Stealth Project** | Confidential Software | Under NDA | In Development |
+| **TruCheck** | Browser Security Extension | JavaScript, Chrome Extensions API, Safe Browsing, HIBP | [System Docs](https://aakarsh-devhq.vercel.app/#projects) \| [GitHub](https://github.com/arshbibhaw/TruCheck-Browser-Security-Extension) |
 
 ---
 
@@ -131,14 +131,23 @@ Located in `api/submit.js`:
 Portfolio_Website/
 ├── api/
 │   └── submit.js              # Vercel Serverless Function (Resend Email Handler)
+├── docs/                      # Lazy-loaded Markdown system documentation
+│   ├── devhq.md
+│   ├── iiit-kernel.md
+│   ├── nyaya-saathi.md
+│   ├── prism.md
+│   └── trucheck.md
 ├── portfolio_assets/          # Optimized project mockups, icons, and resume PDF
 │   ├── Aakarsh_Resume.pdf
 │   ├── Aakarsh-DevHQ.png
 │   ├── DevHQ_Favicon.jpg
+│   ├── iiit_kernel_logo.jpg
+│   ├── iiit_kota_logo.png
+│   ├── prism_logo.png
 │   ├── project_preview_devhq.png
 │   ├── project_preview_iiit_kernel.png
 │   ├── project_preview_nyaya_saathi.png
-│   ├── project_preview_stealth.png
+│   ├── project_preview_prism.png
 │   └── project_preview_truCheck.png
 ├── 3d_background.js           # Three.js starfield particle engine
 ├── index.html                 # Clean semantic markup + Schema.org graph

@@ -305,43 +305,214 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
 
-    // ── Resume Modal with Keyboard Accessibility ──
-    const resumeModal = document.getElementById('resumeModal');
-    const openResumeBtn = document.getElementById('openResumeBtn');
-    const closeResumeBtn = document.getElementById('closeResumeBtn');
-    const footerResumeBtn = document.getElementById('footerResumeBtn');
+    // ── Accessible Modals (Resume & Proposal) ──
+    function setupModal(modalId, closeBtnId, triggerIds) {
+        const modal = document.getElementById(modalId);
+        const closeBtn = document.getElementById(closeBtnId);
+        const triggers = triggerIds
+            .map(id => document.getElementById(id))
+            .filter(Boolean);
 
-    if (resumeModal && closeResumeBtn) {
+        if (!modal || !closeBtn) return;
+
+        let lastTrigger = null;
+
         const openModal = (e) => {
             if (e) e.preventDefault();
-            resumeModal.classList.add('show');
+            lastTrigger = e?.currentTarget || triggers[0] || null;
+            modal.classList.add('show');
             document.body.style.overflow = 'hidden';
-            closeResumeBtn.focus();
+            closeBtn.focus();
         };
 
         const closeModal = () => {
-            resumeModal.classList.remove('show');
+            modal.classList.remove('show');
             document.body.style.overflow = '';
-            if (openResumeBtn) openResumeBtn.focus();
+            if (lastTrigger) lastTrigger.focus();
         };
 
-        if (openResumeBtn) openResumeBtn.addEventListener('click', openModal);
-        if (footerResumeBtn) footerResumeBtn.addEventListener('click', openModal);
-        closeResumeBtn.addEventListener('click', closeModal);
+        triggers.forEach(btn => btn.addEventListener('click', openModal));
+        closeBtn.addEventListener('click', closeModal);
 
-        resumeModal.addEventListener('click', (e) => {
-            if (e.target === resumeModal) {
+        modal.addEventListener('click', (e) => {
+            if (e.target === modal) {
                 closeModal();
             }
         });
 
-        // Close on Escape key
         document.addEventListener('keydown', (e) => {
-            if (e.key === 'Escape' && resumeModal.classList.contains('show')) {
+            if (e.key === 'Escape' && modal.classList.contains('show')) {
                 closeModal();
             }
         });
     }
+
+    setupModal('resumeModal', 'closeResumeBtn', ['openResumeBtn', 'footerResumeBtn']);
+
+    // ── Lazy-Loaded Markdown System Docs Modal ──
+    (function () {
+        const DOCS_CONFIG = {
+            prism: {
+                title: 'PRISM — ',
+                accent: 'IIIT Kota',
+                subtitle: 'Permissions, Resources, Inventory, Scheduling and Management for the clubs, councils and societies of IIIT Kota',
+                logo: 'portfolio_assets/prism_logo.png',
+                logoAlt: 'PRISM Logo',
+                logoFit: 'contain',
+                logoPill: true,
+                meta: [
+                    '<strong>Status:</strong> Implementation in Progress',
+                    '<strong>Author &amp; Sole Builder:</strong> Aakarsh Bibhaw (B.Tech CSE, Batch 2024–2028)'
+                ],
+                mdPath: 'docs/prism.md'
+            },
+            'nyaya-saathi': {
+                title: 'Nyaya Saathi — ',
+                accent: 'Legal Tech AI',
+                subtitle: 'AI-assisted legal navigation platform transforming citizen legal problems into verified, cited action plans',
+                logo: 'portfolio_assets/project_preview_nyaya_saathi.png',
+                logoAlt: 'Nyaya Saathi Preview',
+                logoFit: 'cover',
+                meta: [
+                    '<strong>Stack:</strong> Next.js, FastAPI, PostgreSQL + pgvector, Gemini AI',
+                    '<strong>Live:</strong> <a href="https://nyaayasaathi.vercel.app" target="_blank" rel="noopener noreferrer" style="color:#c4b5fd;">nyaayasaathi.vercel.app</a>'
+                ],
+                mdPath: 'docs/nyaya-saathi.md'
+            },
+            'iiit-kernel': {
+                title: 'IIIT Kernel — ',
+                accent: 'Official Club Website',
+                subtitle: 'Official digital platform for IIIT Kota’s founding technical club Kernel',
+                logo: 'portfolio_assets/iiit_kernel_logo.jpg',
+                logoAlt: 'IIIT Kernel Logo',
+                logoFit: 'cover',
+                meta: [
+                    '<strong>Stack:</strong> Next.js, TypeScript, Tailwind CSS, GSAP, Framer Motion',
+                    '<strong>Live:</strong> <a href="https://kernel.techknowcouncil.com" target="_blank" rel="noopener noreferrer" style="color:#c4b5fd;">kernel.techknowcouncil.com</a>'
+                ],
+                mdPath: 'docs/iiit-kernel.md'
+            },
+            devhq: {
+                title: 'DevHQ — ',
+                accent: '3D Portfolio',
+                subtitle: 'Interactive 3D WebGL developer portfolio with physics-damped animations and serverless email pipeline',
+                logo: 'portfolio_assets/DevHQ_Favicon.jpg',
+                logoAlt: 'DevHQ Logo',
+                logoFit: 'cover',
+                meta: [
+                    '<strong>Stack:</strong> Three.js, GSAP 3, Vanilla JS, Vercel Serverless, Resend API',
+                    '<strong>Author:</strong> Aakarsh Bibhaw'
+                ],
+                mdPath: 'docs/devhq.md'
+            },
+            trucheck: {
+                title: 'TruCheck — ',
+                accent: 'Browser Security Extension',
+                subtitle: 'Real-time phishing protection with intelligent 10-layer threat detection and Trust Score analysis',
+                logo: 'portfolio_assets/project_preview_trucheck.png',
+                logoAlt: 'TruCheck Logo',
+                logoFit: 'cover',
+                meta: [
+                    '<strong>Platform:</strong> Chromium Browser Extension (Manifest)',
+                    '<strong>Author:</strong> Aakarsh Bibhaw'
+                ],
+                mdPath: 'docs/trucheck.md'
+            }
+        };
+
+        const modal = document.getElementById('docsModal');
+        const closeBtn = document.getElementById('closeDocsBtn');
+        const logoEl = document.getElementById('docsModalLogo');
+        const titleEl = document.getElementById('docsModalTitle');
+        const subtitleEl = document.getElementById('docsModalSubtitle');
+        const metaEl = document.getElementById('docsModalMeta');
+        const bodyEl = document.getElementById('docsModalBody');
+        const triggers = document.querySelectorAll('.docs-trigger[data-doc]');
+
+        if (!modal || !closeBtn || !triggers.length) return;
+
+        const docsCache = new Map();
+        let lastTrigger = null;
+
+        function closeModal() {
+            modal.classList.remove('show');
+            document.body.style.overflow = '';
+            if (lastTrigger) lastTrigger.focus();
+        }
+
+        function renderMarkdown(md) {
+            if (window.marked && typeof window.marked.parse === 'function') {
+                bodyEl.innerHTML = window.marked.parse(md);
+                bodyEl.querySelectorAll('table').forEach(table => {
+                    const wrap = document.createElement('div');
+                    wrap.className = 'proposal-table-wrap';
+                    table.parentNode.insertBefore(wrap, table);
+                    wrap.appendChild(table);
+                });
+            } else {
+                const pre = document.createElement('pre');
+                pre.textContent = md;
+                bodyEl.replaceChildren(pre);
+            }
+        }
+
+        async function openDocsModal(docKey, triggerEl) {
+            const cfg = DOCS_CONFIG[docKey];
+            if (!cfg) return;
+
+            lastTrigger = triggerEl || null;
+            logoEl.src = cfg.logo;
+            logoEl.alt = cfg.logoAlt;
+            logoEl.style.objectFit = cfg.logoFit;
+            logoEl.classList.toggle('proposal-modal-logo--wide', Boolean(cfg.logoPill));
+
+            titleEl.textContent = cfg.title;
+            const accentSpan = document.createElement('span');
+            accentSpan.className = 'purple-text';
+            accentSpan.textContent = cfg.accent;
+            titleEl.appendChild(accentSpan);
+
+            subtitleEl.textContent = cfg.subtitle;
+            metaEl.innerHTML = cfg.meta.map(item => `<span>${item}</span>`).join('');
+            bodyEl.innerHTML = '<p style="color:#c4b5fd;">Loading documentation...</p>';
+            bodyEl.scrollTop = 0;
+
+            modal.classList.add('show');
+            document.body.style.overflow = 'hidden';
+            closeBtn.focus();
+
+            try {
+                let md = docsCache.get(docKey);
+                if (!md) {
+                    const res = await fetch(cfg.mdPath);
+                    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+                    md = await res.text();
+                    docsCache.set(docKey, md);
+                }
+                renderMarkdown(md);
+            } catch (err) {
+                console.error('Failed to load docs:', err);
+                bodyEl.innerHTML = '<p style="color:#f87171;">Unable to load documentation right now. Please try again later.</p>';
+            }
+        }
+
+        triggers.forEach(btn => {
+            btn.addEventListener('click', (e) => {
+                e.preventDefault();
+                openDocsModal(btn.dataset.doc, btn);
+            });
+        });
+
+        closeBtn.addEventListener('click', closeModal);
+        modal.addEventListener('click', (e) => {
+            if (e.target === modal) closeModal();
+        });
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && modal.classList.contains('show')) {
+                closeModal();
+            }
+        });
+    })();
 
     // ── Smooth GSAP-Powered Skill Filtering (Fluid, Non-Jumping Transitions) ──
     const filterBtns = document.querySelectorAll('.filter-btn');
@@ -853,10 +1024,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     requestAnimationFrame(animate);
 
-    function tryDismiss() {
-        if (dismissed || !animationDone) return;
-        dismissed = true;
-
+    function finishDismiss() {
         sessionStorage.setItem('devhq_visited', 'true');
         if ('scrollRestoration' in history) {
             history.scrollRestoration = 'auto';
@@ -866,30 +1034,35 @@ document.addEventListener('DOMContentLoaded', () => {
         document.body.classList.remove('preloader-active');
         document.body.classList.add('page-loaded');
 
-        setTimeout(() => {
+        // Start hero entrance + WebGL loop synchronously with fade-out (no flash/stall)
+        window.dispatchEvent(new Event('preloaderComplete'));
+
+        let removed = false;
+        const removePreloader = () => {
+            if (removed) return;
+            removed = true;
             preloader.remove();
-            window.dispatchEvent(new Event('preloaderComplete'));
-        }, 500);
+        };
+
+        preloader.addEventListener('transitionend', (e) => {
+            if (e.target === preloader && e.propertyName === 'opacity') {
+                removePreloader();
+            }
+        });
+        setTimeout(removePreloader, 600);
+    }
+
+    function tryDismiss() {
+        if (dismissed || !animationDone) return;
+        dismissed = true;
+        finishDismiss();
     }
 
     function forceDismiss() {
         if (dismissed) return;
         dismissed = true;
         animationDone = true;
-
-        sessionStorage.setItem('devhq_visited', 'true');
-        if ('scrollRestoration' in history) {
-            history.scrollRestoration = 'auto';
-        }
-
-        preloader.classList.add('loaded');
-        document.body.classList.remove('preloader-active');
-        document.body.classList.add('page-loaded');
-
-        setTimeout(() => {
-            preloader.remove();
-            window.dispatchEvent(new Event('preloaderComplete'));
-        }, 300);
+        finishDismiss();
     }
 
     preloader.addEventListener('click', () => {

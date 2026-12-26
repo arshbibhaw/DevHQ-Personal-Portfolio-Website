@@ -22,6 +22,11 @@
   - Streamlined content formatting workflows to reduce publishing inconsistencies.
 
 ## Featured Software Projects
+- **PRISM — Permissions, Resources, Inventory, Scheduling and Management** (Institutional Platform for IIIT Kota):
+  - Web platform for the clubs, councils and societies of IIIT Kota managing resource inventory, equipment issuing, clash-free venue booking, 4-level permission tracking (Club → Council → Faculty Coordinator → AD-SW & AD-DIS), and an append-only hash-chained audit trail.
+  - *Tech Stack:* React, TypeScript, Vite, Tailwind CSS, shadcn/ui, Supabase (Postgres, Auth, RLS, Realtime), Cloudflare Pages, Python 3.12 (GitHub Actions), pgTAP, Vitest, pytest.
+  - *Live Platform:* https://prism-iiitk.pages.dev
+  - *Repository:* Private
 - **Nyaya Saathi** (Legal Tech / AI Navigation Platform):
   - AI-assisted legal navigation platform translating citizen legal problems into verified legal information, evidence insights, actionable steps, and structured drafts.
   - *Tech Stack:* React.js, FastAPI, Python, Gemini AI, TailwindCSS.
@@ -30,7 +35,7 @@
 - **IIIT Kernel Official Website** (Official Technical Club Platform):
   - Lead developer for the official digital home of IIIT Kota's founding technical club Kernel.
   - *Tech Stack:* HTML5, CSS3, JavaScript, Responsive Design, Vercel.
-  - *Live Website:* https://iiit-kernel.vercel.app
+  - *Live Website:* https://kernel.techknowcouncil.com
   - *Repository:* https://github.com/arshbibhaw/IIIT-Kernel-2K25-Website
 - **DevHQ** (3D Interactive Developer Portfolio):
   - Performance-optimized personal portfolio featuring WebGL 3D particle systems, GSAP ScrollTrigger animations, and serverless form handling.
@@ -41,8 +46,6 @@
   - Real-time anti-phishing extension assigning instant Trust Scores to websites using Google Safe Browsing and HaveIBeenPwned APIs with an intent-aware Login Shield.
   - *Tech Stack:* JavaScript, Chrome Extensions API, Google Safe Browsing, HaveIBeenPwned.
   - *Repository:* https://github.com/arshbibhaw/TruCheck-Browser-Security-Extension
-- **Stealth Project**:
-  - High-impact confidential platform currently in development under NDA.
 
 ## Core Technical Skills
 - **Languages:** Python, JavaScript (ES6+), TypeScript, C++, C, HTML5, CSS3, LaTeX, SQL
