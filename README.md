@@ -119,8 +119,9 @@ Located in `api/submit.js`:
 ## Performance & Optimization
 
 - **Lighthouse Score:** 95+ across Performance, Accessibility, Best Practices, and SEO.
-- **Steady 60/120fps Rendering:** GPU-accelerated canvas animations with pixel ratio bounds.
-- **Minimal Asset Footprint:** Lightweight vanilla implementation without heavy frontend framework overhead.
+- **Non-Blocking & Lazy Asset Loading:** Asynchronous icon CSS (`media="print"` swap), `defer` on all JS scripts, explicit `width`/`height` dimensions on preview images, and on-demand `#resumeModal` PDF loading (`~310 KB` saved on initial load).
+- **Edge Caching & Security Headers:** Immutable 1-year caching for `/portfolio_assets/*`, stale-while-revalidate caching for CSS/JS/docs, and `X-Content-Type-Options` / `Referrer-Policy` configured via [vercel.json](vercel.json).
+- **Adaptive 60/120fps WebGL Rendering:** Decoupled auto-rotation/parallax, pixel-ratio capping, tab-visibility pausing, mobile particle reduction (`3200` → `1200` on `<768px`), and `prefers-reduced-motion` static fallback.
 - **Accessibility:** Screen-reader heading contexts, semantic ARIA attributes, and keyboard navigation support.
 
 ---
@@ -137,26 +138,26 @@ Portfolio_Website/
 │   ├── nyaya-saathi.md
 │   ├── prism.md
 │   └── trucheck.md
-├── portfolio_assets/          # Optimized project mockups, icons, and resume PDF
+├── portfolio_assets/          # WebP mockups, logos, certificates, and resume PDF
 │   ├── Aakarsh_Resume.pdf
-│   ├── Aakarsh-DevHQ.png
+│   ├── Aakarsh-DevHQ.png      # Social OG/Twitter/sitemap preview image
 │   ├── DevHQ_Favicon.jpg
-│   ├── iiit_kernel_logo.jpg
-│   ├── iiit_kota_logo.png
-│   ├── prism_logo.png
-│   ├── project_preview_devhq.png
-│   ├── project_preview_iiit_kernel.png
-│   ├── project_preview_nyaya_saathi.png
-│   ├── project_preview_prism.png
-│   └── project_preview_truCheck.png
+│   ├── iiit_kernel_logo.webp
+│   ├── prism_logo.webp
+│   ├── project_preview_devhq.webp
+│   ├── project_preview_iiit_kernel.webp
+│   ├── project_preview_nyaya_saathi.webp
+│   ├── project_preview_prism.webp
+│   └── project_preview_trucheck.webp
 ├── 3d_background.js           # Three.js starfield particle engine
 ├── index.html                 # Clean semantic markup + Schema.org graph
 ├── llms.txt                   # Machine-readable LLM context standard (GEO)
 ├── package.json               # Vercel analytics & scripts
 ├── robots.txt                 # Search & AI crawler permissions
-├── script.js                  # LERP timeline, typewriter form, modal & navigation
+├── script.js                  # LERP timeline, spring physics, docs modal & form
 ├── sitemap.xml                # Canonical XML sitemap with image metadata
-└── style.css                  # Modern glassmorphism, responsive styles & animations
+├── style.css                  # Modern glassmorphism, responsive styles & animations
+└── vercel.json                # Immutable cache & security headers
 ```
 
 ---
