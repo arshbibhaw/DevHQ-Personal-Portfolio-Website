@@ -320,6 +320,12 @@ document.addEventListener('DOMContentLoaded', () => {
         const openModal = (e) => {
             if (e) e.preventDefault();
             lastTrigger = e?.currentTarget || triggers[0] || null;
+            // Lazy-load any deferred iframe inside the modal (e.g. Resume PDF)
+            modal.querySelectorAll('iframe[data-src]').forEach(frame => {
+                if (!frame.getAttribute('src')) {
+                    frame.setAttribute('src', frame.dataset.src);
+                }
+            });
             modal.classList.add('show');
             document.body.style.overflow = 'hidden';
             closeBtn.focus();
@@ -356,7 +362,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 title: 'PRISM — ',
                 accent: 'IIIT Kota',
                 subtitle: 'Permissions, Resources, Inventory, Scheduling and Management for the clubs, councils and societies of IIIT Kota',
-                logo: 'portfolio_assets/prism_logo.png',
+                logo: 'portfolio_assets/prism_logo.webp',
                 logoAlt: 'PRISM Logo',
                 logoFit: 'contain',
                 logoPill: true,
@@ -370,7 +376,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 title: 'Nyaya Saathi — ',
                 accent: 'Legal Tech AI',
                 subtitle: 'AI-assisted legal navigation platform transforming citizen legal problems into verified, cited action plans',
-                logo: 'portfolio_assets/project_preview_nyaya_saathi.png',
+                logo: 'portfolio_assets/project_preview_nyaya_saathi.webp',
                 logoAlt: 'Nyaya Saathi Preview',
                 logoFit: 'cover',
                 meta: [
@@ -383,7 +389,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 title: 'IIIT Kernel — ',
                 accent: 'Official Club Website',
                 subtitle: 'Official digital platform for IIIT Kota’s founding technical club Kernel',
-                logo: 'portfolio_assets/iiit_kernel_logo.jpg',
+                logo: 'portfolio_assets/iiit_kernel_logo.webp',
                 logoAlt: 'IIIT Kernel Logo',
                 logoFit: 'cover',
                 meta: [
@@ -409,7 +415,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 title: 'TruCheck — ',
                 accent: 'Browser Security Extension',
                 subtitle: 'Real-time phishing protection with intelligent 10-layer threat detection and Trust Score analysis',
-                logo: 'portfolio_assets/project_preview_trucheck.png',
+                logo: 'portfolio_assets/project_preview_trucheck.webp',
                 logoAlt: 'TruCheck Logo',
                 logoFit: 'cover',
                 meta: [

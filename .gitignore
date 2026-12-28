@@ -25,3 +25,23 @@ yarn-error.log*
 
 # Backups and temporary files
 portfolio_assets/*_orig.*
+
+# Unused & superseded assets (originals kept locally; WebP equivalents served)
+portfolio_assets/project_preview_stealth.png
+portfolio_assets/Snoozeit_Icon.jpg
+portfolio_assets/HackHatch_Certificate.png
+portfolio_assets/project_preview_nyaya_saathi.png
+portfolio_assets/project_preview_iiit_kernel.png
+portfolio_assets/project_preview_trucheck.png
+portfolio_assets/project_preview_prism.png
+portfolio_assets/prism_logo.png
+portfolio_assets/project_preview_devhq.png
+portfolio_assets/OneShopAI_Icon.png
+portfolio_assets/Collegedunia_Icon.png
+portfolio_assets/Hackerrank_SQL_Intermediate_Certificate.jpg
+portfolio_assets/AI_Fluency_FF_Certificate.jpg
+portfolio_assets/AI_Fluency_CL_Certificate.jpg
+portfolio_assets/AI_Fluency_Builder_Certificate.jpg
+portfolio_assets/Deloitte_Data_Analytics_Certificate.jpg
+portfolio_assets/iiit_kernel_logo.jpg
+portfolio_assets/Professional_Picture.jpg

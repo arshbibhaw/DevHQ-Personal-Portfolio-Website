@@ -11,8 +11,10 @@ const renderer = new THREE.WebGLRenderer({
 renderer.setSize(window.innerWidth, window.innerHeight);
 renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
 
+const isMobileViewport = window.innerWidth < 768;
+const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 const starsGeometry = new THREE.BufferGeometry();
-const starsCount = 3200;
+const starsCount = isMobileViewport ? 1200 : 3200;
 const posArray = new Float32Array(starsCount * 3);
 
 for (let i = 0; i < starsCount * 3; i++) {
@@ -100,6 +102,7 @@ function animate() {
 // ── Pause rendering when tab is hidden to save GPU/battery ──
 document.addEventListener('visibilitychange', () => {
     isTabVisible = !document.hidden;
+    if (prefersReducedMotion) return;
     if (isTabVisible && isPreloaderDone && !animationFrameId) {
         animate();
     } else if (!isTabVisible && animationFrameId) {
@@ -109,7 +112,10 @@ document.addEventListener('visibilitychange', () => {
 });
 
 // ── Wait to run continuous WebGL frames until preloader starts exiting ──
-if (isPreloaderDone) {
+if (prefersReducedMotion) {
+    // Render a single static starfield frame for reduced-motion preference
+    renderer.render(scene, camera);
+} else if (isPreloaderDone) {
     animate();
 } else {
     renderer.render(scene, camera);
