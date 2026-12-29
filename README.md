@@ -200,7 +200,7 @@ Portfolio_Website/
 ## Author
 
 **Aakarsh Bibhaw**  
-*Computer Science Undergraduate (IIIT Kota) \| Software Development Engineer*
+*Computer Science Undergraduate (IIIT Kota) \| Full-Stack AI Engineer*
 
 - **Portfolio:** [aakarsh-devhq.vercel.app](https://aakarsh-devhq.vercel.app/)
 - **LinkedIn:** [linkedin.com/in/aakarsh-bibhaw](https://linkedin.com/in/aakarsh-bibhaw)

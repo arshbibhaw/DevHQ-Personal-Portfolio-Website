@@ -1,10 +1,10 @@
 # Aakarsh Bibhaw (DevHQ)
 
-> Personal portfolio and software engineering knowledgebase of Aakarsh Bibhaw, a Computer Science Undergraduate at IIIT Kota (Batch 2024–2028), Full Stack Developer, and WebGL Enthusiast.
+> Personal portfolio and software engineering knowledgebase of Aakarsh Bibhaw, a Computer Science Undergraduate at IIIT Kota (Batch 2024–2028), Full-Stack AI Engineer, and WebGL Enthusiast.
 
 ## Overview
 - **Name:** Aakarsh Bibhaw (online alias: `arshbibhaw`)
-- **Title:** Software Developer & Computer Science Undergraduate
+- **Title:** Full-Stack AI Engineer & Computer Science Undergraduate
 - **Institution:** Indian Institute of Information Technology Kota (IIIT Kota)
 - **Portfolio Website:** https://aakarsh-devhq.vercel.app/
 - **GitHub:** https://github.com/arshbibhaw
