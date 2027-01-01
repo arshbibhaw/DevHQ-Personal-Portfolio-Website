@@ -305,6 +305,26 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
 
+    // ── Shared Modal Focus Trap Helper (WCAG 2.1.2 / 2.4.3) ──
+    function trapModalFocus(modal, e) {
+        if (e.key !== 'Tab' || !modal.classList.contains('show')) return;
+        const focusable = Array.from(
+            modal.querySelectorAll('a[href], button:not([disabled]), iframe, [tabindex]:not([tabindex="-1"])')
+        ).filter(el => el.offsetParent !== null);
+        if (!focusable.length) return;
+
+        const first = focusable[0];
+        const last = focusable[focusable.length - 1];
+
+        if (e.shiftKey && document.activeElement === first) {
+            e.preventDefault();
+            last.focus();
+        } else if (!e.shiftKey && document.activeElement === last) {
+            e.preventDefault();
+            first.focus();
+        }
+    }
+
     // ── Accessible Modals (Resume & Proposal) ──
     function setupModal(modalId, closeBtnId, triggerIds) {
         const modal = document.getElementById(modalId);
@@ -347,10 +367,13 @@ document.addEventListener('DOMContentLoaded', () => {
         });
 
         document.addEventListener('keydown', (e) => {
-            if (e.key === 'Escape' && modal.classList.contains('show')) {
-                closeModal();
-            }
-        });
+                if (!modal.classList.contains('show')) return;
+                if (e.key === 'Escape') {
+                    closeModal();
+                } else {
+                    trapModalFocus(modal, e);
+                }
+            });
     }
 
     setupModal('resumeModal', 'closeResumeBtn', ['openResumeBtn', 'footerResumeBtn']);
@@ -439,6 +462,44 @@ document.addEventListener('DOMContentLoaded', () => {
 
         const docsCache = new Map();
         let lastTrigger = null;
+        let docsLibsPromise = null;
+
+        function loadExternalScript(src, integrity) {
+            return new Promise((resolve, reject) => {
+                const script = document.createElement('script');
+                script.src = src;
+                script.integrity = integrity;
+                script.crossOrigin = 'anonymous';
+                script.async = true;
+                script.onload = () => resolve();
+                script.onerror = () => reject(new Error(`Failed to load ${src}`));
+                document.head.appendChild(script);
+            });
+        }
+
+        function ensureDocsLibs() {
+            if (window.marked && window.DOMPurify) return Promise.resolve();
+            if (!docsLibsPromise) {
+                docsLibsPromise = Promise.all([
+                    window.marked
+                        ? Promise.resolve()
+                        : loadExternalScript(
+                            'https://cdn.jsdelivr.net/npm/marked@15.0.7/marked.min.js',
+                            'sha384-H+hy9ULve6xfxRkWIh/YOtvDdpXgV2fmAGQkIDTxIgZwNoaoBal14Di2YTMR6MzR'
+                        ),
+                    window.DOMPurify
+                        ? Promise.resolve()
+                        : loadExternalScript(
+                            'https://cdn.jsdelivr.net/npm/dompurify@3.2.4/dist/purify.min.js',
+                            'sha384-eEu5CTj3qGvu9PdJuS+YlkNi7d2XxQROAFYOr59zgObtlcux1ae1Il3u7jvdCSWu'
+                        )
+                ]).catch(err => {
+                    docsLibsPromise = null;
+                    throw err;
+                });
+            }
+            return docsLibsPromise;
+        }
 
         function closeModal() {
             modal.classList.remove('show');
@@ -447,78 +508,117 @@ document.addEventListener('DOMContentLoaded', () => {
         }
 
         function renderMarkdown(md) {
-            if (window.marked && typeof window.marked.parse === 'function') {
-                bodyEl.innerHTML = window.marked.parse(md);
-                bodyEl.querySelectorAll('table').forEach(table => {
-                    const wrap = document.createElement('div');
-                    wrap.className = 'proposal-table-wrap';
-                    table.parentNode.insertBefore(wrap, table);
-                    wrap.appendChild(table);
-                });
-            } else {
-                const pre = document.createElement('pre');
-                pre.textContent = md;
-                bodyEl.replaceChildren(pre);
-            }
-        }
-
-        async function openDocsModal(docKey, triggerEl) {
-            const cfg = DOCS_CONFIG[docKey];
-            if (!cfg) return;
-
-            lastTrigger = triggerEl || null;
-            logoEl.src = cfg.logo;
-            logoEl.alt = cfg.logoAlt;
-            logoEl.style.objectFit = cfg.logoFit;
-            logoEl.classList.toggle('proposal-modal-logo--wide', Boolean(cfg.logoPill));
-
-            titleEl.textContent = cfg.title;
-            const accentSpan = document.createElement('span');
-            accentSpan.className = 'purple-text';
-            accentSpan.textContent = cfg.accent;
-            titleEl.appendChild(accentSpan);
-
-            subtitleEl.textContent = cfg.subtitle;
-            metaEl.innerHTML = cfg.meta.map(item => `<span>${item}</span>`).join('');
-            bodyEl.innerHTML = '<p style="color:#c4b5fd;">Loading documentation...</p>';
-            bodyEl.scrollTop = 0;
-
-            modal.classList.add('show');
-            document.body.style.overflow = 'hidden';
-            closeBtn.focus();
-
-            try {
-                let md = docsCache.get(docKey);
-                if (!md) {
-                    const res = await fetch(cfg.mdPath);
-                    if (!res.ok) throw new Error(`HTTP ${res.status}`);
-                    md = await res.text();
-                    docsCache.set(docKey, md);
+                if (
+                    window.marked &&
+                    typeof window.marked.parse === 'function' &&
+                    window.DOMPurify &&
+                    typeof window.DOMPurify.sanitize === 'function'
+                ) {
+                    const rawHtml = window.marked.parse(md);
+                    bodyEl.innerHTML = window.DOMPurify.sanitize(rawHtml, {
+                        USE_PROFILES: { html: true },
+                        ADD_ATTR: ['target', 'rel']
+                    });
+                    bodyEl.querySelectorAll('a[target="_blank"]').forEach(link => {
+                        link.setAttribute('rel', 'noopener noreferrer');
+                    });
+                    bodyEl.querySelectorAll('table').forEach(table => {
+                        const wrap = document.createElement('div');
+                        wrap.className = 'proposal-table-wrap';
+                        table.parentNode.insertBefore(wrap, table);
+                        wrap.appendChild(table);
+                    });
+                } else {
+                    const pre = document.createElement('pre');
+                    pre.textContent = md;
+                    bodyEl.replaceChildren(pre);
                 }
-                renderMarkdown(md);
-            } catch (err) {
-                console.error('Failed to load docs:', err);
-                bodyEl.innerHTML = '<p style="color:#f87171;">Unable to load documentation right now. Please try again later.</p>';
             }
-        }
 
-        triggers.forEach(btn => {
-            btn.addEventListener('click', (e) => {
-                e.preventDefault();
-                openDocsModal(btn.dataset.doc, btn);
+            async function openDocsModal(docKey, triggerEl) {
+                const cfg = DOCS_CONFIG[docKey];
+                if (!cfg) return;
+
+                lastTrigger = triggerEl || null;
+                logoEl.src = cfg.logo;
+                logoEl.alt = cfg.logoAlt;
+                logoEl.style.objectFit = cfg.logoFit;
+                logoEl.classList.toggle('proposal-modal-logo--wide', Boolean(cfg.logoPill));
+
+                titleEl.textContent = cfg.title;
+                const accentSpan = document.createElement('span');
+                accentSpan.className = 'purple-text';
+                accentSpan.textContent = cfg.accent;
+                titleEl.appendChild(accentSpan);
+
+                subtitleEl.textContent = cfg.subtitle;
+                metaEl.replaceChildren(
+                    ...cfg.meta.map(item => {
+                        const span = document.createElement('span');
+                        span.textContent = item.replace(/<[^>]*>/g, '');
+                        return span;
+                    })
+                );
+                const loadingP = document.createElement('p');
+                loadingP.style.color = '#c4b5fd';
+                loadingP.textContent = 'Loading documentation...';
+                bodyEl.replaceChildren(loadingP);
+                bodyEl.scrollTop = 0;
+
+                modal.classList.add('show');
+                document.body.style.overflow = 'hidden';
+                closeBtn.focus();
+
+                try {
+                    const mdPromise = docsCache.has(docKey)
+                        ? Promise.resolve(docsCache.get(docKey))
+                        : fetch(cfg.mdPath).then(res => {
+                            if (!res.ok) throw new Error(`HTTP ${res.status}`);
+                            return res.text().then(text => {
+                                docsCache.set(docKey, text);
+                                return text;
+                            });
+                        });
+
+                    const [, md] = await Promise.all([ensureDocsLibs(), mdPromise]);
+
+                    metaEl.replaceChildren(
+                        ...cfg.meta.map(item => {
+                            const span = document.createElement('span');
+                            span.innerHTML = window.DOMPurify ? window.DOMPurify.sanitize(item) : item;
+                            return span;
+                        })
+                    );
+                    renderMarkdown(md);
+                } catch (err) {
+                    console.error('Failed to load docs:', err);
+                    const errP = document.createElement('p');
+                    errP.style.color = '#f87171';
+                    errP.textContent = 'Unable to load documentation right now. Please try again later.';
+                    bodyEl.replaceChildren(errP);
+                }
+            }
+
+            triggers.forEach(btn => {
+                btn.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    openDocsModal(btn.dataset.doc, btn);
+                });
             });
-        });
 
-        closeBtn.addEventListener('click', closeModal);
-        modal.addEventListener('click', (e) => {
-            if (e.target === modal) closeModal();
-        });
-        document.addEventListener('keydown', (e) => {
-            if (e.key === 'Escape' && modal.classList.contains('show')) {
-                closeModal();
-            }
-        });
-    })();
+            closeBtn.addEventListener('click', closeModal);
+            modal.addEventListener('click', (e) => {
+                if (e.target === modal) closeModal();
+            });
+            document.addEventListener('keydown', (e) => {
+                    if (!modal.classList.contains('show')) return;
+                    if (e.key === 'Escape') {
+                        closeModal();
+                    } else {
+                        trapModalFocus(modal, e);
+                    }
+                });
+        })();
 
     // ── Smooth GSAP-Powered Skill Filtering (Fluid, Non-Jumping Transitions) ──
     const filterBtns = document.querySelectorAll('.filter-btn');
@@ -606,12 +706,37 @@ document.addEventListener('DOMContentLoaded', () => {
     if (customDropdown && nativeSelect) {
         const trigger = customDropdown.querySelector('.custom-select-trigger');
         const triggerText = customDropdown.querySelector('.custom-select-text');
+        const clearBtn = document.getElementById('clearPurposeBtn');
         const options = customDropdown.querySelectorAll('.custom-select-option');
 
         function closeAllCustomDropdowns() {
             customDropdown.classList.remove('open');
             customDropdown.setAttribute('aria-expanded', 'false');
+            customDropdown.removeAttribute('aria-activedescendant');
             options.forEach(opt => opt.classList.remove('focused'));
+        }
+
+        function clearPurposeSelection(keepClosed = true) {
+            triggerText.textContent = '\u00A0';
+            triggerText.classList.add('placeholder');
+            customDropdown.classList.remove('has-value');
+            options.forEach(opt => {
+                opt.classList.remove('selected', 'focused');
+                opt.setAttribute('aria-selected', 'false');
+            });
+            nativeSelect.value = '';
+            nativeSelect.dispatchEvent(new Event('change', { bubbles: true }));
+            if (keepClosed) closeAllCustomDropdowns();
+            if (window.__contactTypewriter) {
+                window.__contactTypewriter.checkInteractionState();
+            }
+        }
+
+        if (clearBtn) {
+            clearBtn.addEventListener('click', (e) => {
+                e.stopPropagation();
+                clearPurposeSelection(true);
+            });
         }
 
         // Toggle open / close
@@ -625,10 +750,15 @@ document.addEventListener('DOMContentLoaded', () => {
             }
         });
 
-        // Option selection
+        // Option selection (clicking the active option again deselects it)
         options.forEach(option => {
             option.addEventListener('click', (e) => {
                 e.stopPropagation();
+                if (option.classList.contains('selected')) {
+                    clearPurposeSelection(true);
+                    return;
+                }
+
                 const value = option.dataset.value;
                 const text = option.querySelector('.option-text').textContent;
 
@@ -636,8 +766,12 @@ document.addEventListener('DOMContentLoaded', () => {
                 triggerText.classList.remove('placeholder');
                 customDropdown.classList.add('has-value');
 
-                options.forEach(opt => opt.classList.remove('selected'));
+                options.forEach(opt => {
+                    opt.classList.remove('selected');
+                    opt.setAttribute('aria-selected', 'false');
+                });
                 option.classList.add('selected');
+                option.setAttribute('aria-selected', 'true');
 
                 nativeSelect.value = value;
                 nativeSelect.dispatchEvent(new Event('change', { bubbles: true }));
@@ -658,6 +792,11 @@ document.addEventListener('DOMContentLoaded', () => {
                     customDropdown.classList.toggle('open');
                     customDropdown.setAttribute('aria-expanded', customDropdown.classList.contains('open'));
                 }
+            } else if (e.key === 'Backspace' || e.key === 'Delete') {
+                if (customDropdown.classList.contains('has-value')) {
+                    e.preventDefault();
+                    clearPurposeSelection(true);
+                }
             } else if (e.key === 'Escape') {
                 closeAllCustomDropdowns();
             } else if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
@@ -677,6 +816,9 @@ document.addEventListener('DOMContentLoaded', () => {
                 }
                 options.forEach(opt => opt.classList.remove('focused'));
                 allOpts[idx].classList.add('focused');
+                if (allOpts[idx].id) {
+                    customDropdown.setAttribute('aria-activedescendant', allOpts[idx].id);
+                }
                 allOpts[idx].scrollIntoView({ block: 'nearest' });
             }
         });
@@ -692,15 +834,7 @@ document.addEventListener('DOMContentLoaded', () => {
         const form = customDropdown.closest('form');
         if (form) {
             form.addEventListener('reset', () => {
-                triggerText.textContent = 'Select the primary reason for reaching out...';
-                triggerText.classList.add('placeholder');
-                customDropdown.classList.remove('has-value', 'open');
-                customDropdown.setAttribute('aria-expanded', 'false');
-                options.forEach(opt => opt.classList.remove('selected', 'focused'));
-                nativeSelect.value = '';
-                if (window.__contactTypewriter) {
-                    window.__contactTypewriter.resume();
-                }
+                clearPurposeSelection(true);
             });
         }
     }

@@ -39,20 +39,16 @@
     <link rel="icon" href="portfolio_assets/DevHQ_Favicon.jpg" type="image/jpeg">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="preconnect" href="https://fonts.cdnfonts.com" crossorigin>
     <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
     <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
     <link rel="stylesheet" href="https://fonts.cdnfonts.com/css/valorant">
     <link rel="stylesheet" href="style.css">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
-        media="print" onload="this.media='all'">
+    integrity="sha384-iw3OoTErCYJJB9mCa8LNS2hbsQ7M3C0EpIsO/H5+EGAkPGc6rk+V8i04oW/K5xq0" crossorigin="anonymous">
     <link rel="stylesheet" type="text/css" href="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/devicon.min.css"
-        media="print" onload="this.media='all'">
-    <noscript>
-        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-        <link rel="stylesheet" type="text/css"
-            href="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/devicon.min.css">
-    </noscript>
+    crossorigin="anonymous">
 
     <script defer src="https://cdn.vercel-insights.com/v1/script.js"></script>
 </head>
@@ -62,7 +58,7 @@
     <div class="scroll-progress-bar" id="scrollProgressBar"></div>
 
     <!-- ── Floating Navbar ── -->
-    <nav class="site-nav" id="siteNav">
+    <nav class="site-nav" id="siteNav" aria-label="Primary navigation">
         <div class="nav-pill">
             <span class="nav-indicator" id="navIndicator"></span>
             <a href="#home" class="nav-link active" data-section="home">
@@ -140,16 +136,16 @@
 
     <main class="hero" id="home">
 
-        <div class="floating-icon icon-top-left">
+        <div class="floating-icon icon-top-left" aria-hidden="true">
             <i class="fa-solid fa-code"></i>
         </div>
-        <div class="floating-icon icon-top-right">
+        <div class="floating-icon icon-top-right" aria-hidden="true">
             <i class="fa-solid fa-brain"></i>
         </div>
-        <div class="floating-icon icon-bottom-left">
+        <div class="floating-icon icon-bottom-left" aria-hidden="true">
             <i class="fa-solid fa-trophy"></i>
         </div>
-        <div class="floating-icon icon-bottom-right">
+        <div class="floating-icon icon-bottom-right" aria-hidden="true">
             <i class="fa-regular fa-lightbulb"></i>
         </div>
 
@@ -161,8 +157,9 @@
             </h1>
             <p class="year">Aakarsh Bibhaw | CSE Undergrad</p>
             <div class="hero-buttons">
-                <a href="https://linkedin.com/in/aakarsh-bibhaw" target="_blank" class="btn-resume">Let's Connect</a>
-                <a href="javascript:void(0)" id="openResumeBtn" class="btn-resume">View Resume</a>
+                <a href="https://linkedin.com/in/aakarsh-bibhaw" target="_blank" class="btn-resume"
+                    rel="noopener noreferrer">Let's Connect</a>
+                <button type="button" id="openResumeBtn" class="btn-resume">View Resume</button>
             </div>
         </div>
         </div>
@@ -294,8 +291,8 @@
                 <div class="project-links-wrapper">
                     <a href="https://prism-iiitk.pages.dev" target="_blank" rel="noopener noreferrer"
                         class="project-btn primary-btn"><i class="fa-regular fa-eye"></i> View Live</a>
-                    <a href="javascript:void(0)" class="project-btn primary-btn docs-trigger" data-doc="prism"><i
-                            class="fa-solid fa-file-lines"></i> System Docs</a>
+                    <button type="button" class="project-btn primary-btn docs-trigger" data-doc="prism"><i
+                            class="fa-solid fa-file-lines"></i> System Docs</button>
                 </div>
             </div>
 
@@ -340,8 +337,8 @@
                     <span class="tech-chip">TailwindCSS</span>
                 </div>
                 <div class="project-links-wrapper">
-                    <a href="javascript:void(0)" class="project-btn primary-btn docs-trigger" data-doc="nyaya-saathi"><i
-                            class="fa-solid fa-file-lines"></i> System Docs</a>
+                    <button type="button" class="project-btn primary-btn docs-trigger" data-doc="nyaya-saathi"><i
+                            class="fa-solid fa-file-lines"></i> System Docs</button>
                     <a href="https://github.com/arshbibhaw/Nyaya-Saathi" target="_blank" rel="noopener noreferrer"
                         class="project-btn primary-btn"><i class="fa-brands fa-github"></i> GitHub</a>
                 </div>
@@ -388,8 +385,8 @@
                     <span class="tech-chip">Vercel</span>
                 </div>
                 <div class="project-links-wrapper">
-                    <a href="javascript:void(0)" class="project-btn primary-btn docs-trigger" data-doc="iiit-kernel"><i
-                            class="fa-solid fa-file-lines"></i> System Docs</a>
+                    <button type="button" class="project-btn primary-btn docs-trigger" data-doc="iiit-kernel"><i
+                            class="fa-solid fa-file-lines"></i> System Docs</button>
                     <a href="https://github.com/arshbibhaw/IIIT-Kernel-2K25-Website" target="_blank"
                         rel="noopener noreferrer" class="project-btn primary-btn"><i class="fa-brands fa-github"></i>
                         GitHub</a>
@@ -437,8 +434,8 @@
                     <span class="tech-chip">Resend API</span>
                 </div>
                 <div class="project-links-wrapper">
-                    <a href="javascript:void(0)" class="project-btn primary-btn docs-trigger" data-doc="devhq"><i
-                            class="fa-solid fa-file-lines"></i> System Docs</a>
+                    <button type="button" class="project-btn primary-btn docs-trigger" data-doc="devhq"><i
+                            class="fa-solid fa-file-lines"></i> System Docs</button>
                     <a href="https://github.com/arshbibhaw/DevHQ-Personal-Portfolio-Website" target="_blank"
                         rel="noopener noreferrer" class="project-btn primary-btn"><i class="fa-brands fa-github"></i>
                         GitHub</a>
@@ -487,8 +484,8 @@
                     <span class="tech-chip">Cybersecurity</span>
                 </div>
                 <div class="project-links-wrapper">
-                    <a href="javascript:void(0)" class="project-btn primary-btn docs-trigger" data-doc="trucheck"><i
-                            class="fa-solid fa-file-lines"></i> System Docs</a>
+                    <button type="button" class="project-btn primary-btn docs-trigger" data-doc="trucheck"><i
+                            class="fa-solid fa-file-lines"></i> System Docs</button>
                     <a href="https://github.com/arshbibhaw/TruCheck-Browser-Security-Extension" target="_blank"
                         rel="noopener noreferrer" class="project-btn primary-btn"><i class="fa-brands fa-github"></i>
                         GitHub</a>
@@ -629,7 +626,7 @@
                         width="2000" height="1414" loading="lazy" decoding="async">
                     <div class="cert-overlay">
                         <a href="https://drive.google.com/file/d/1cLeGzJsHZ7rgJoGyZQvSstIsPeZ4IAOb/view?usp=sharing"
-                            target="_blank" class="cert-overlay-link">
+                            target="_blank" class="cert-overlay-link" rel="noopener noreferrer">
                             <span>View Credentials</span>
                             <i class="fa-solid fa-arrow-right-long"></i>
                         </a>
@@ -650,7 +647,7 @@
                         decoding="async">
                     <div class="cert-overlay">
                         <a href="https://drive.google.com/file/d/1_zaiiUSxKRVZ7kL4U_BDffjc3SPpKpqR/view?usp=drive_link"
-                            target="_blank" class="cert-overlay-link">
+                            target="_blank" class="cert-overlay-link" rel="noopener noreferrer">
                             <span>View Credentials</span>
                             <i class="fa-solid fa-arrow-right-long"></i>
                         </a>
@@ -668,7 +665,8 @@
                     <img src="portfolio_assets/AI_Fluency_Builder_Certificate.webp" alt="Anthropic AI Fluency Builder"
                         width="3300" height="2550" loading="lazy" decoding="async">
                     <div class="cert-overlay">
-                        <a href="https://verify.skilljar.com/c/z8wpz9cyhbvh" target="_blank" class="cert-overlay-link">
+                        <a href="https://verify.skilljar.com/c/z8wpz9cyhbvh" target="_blank" class="cert-overlay-link"
+                            rel="noopener noreferrer">
                             <span>View Credentials</span>
                             <i class="fa-solid fa-arrow-right-long"></i>
                         </a>
@@ -689,7 +687,8 @@
                     <img src="portfolio_assets/AI_Fluency_FF_Certificate.webp" alt="Anthropic AI Fluency F&F"
                         width="3300" height="2550" loading="lazy" decoding="async">
                     <div class="cert-overlay">
-                        <a href="https://verify.skilljar.com/c/jcaxggkjjy27" target="_blank" class="cert-overlay-link">
+                        <a href="https://verify.skilljar.com/c/jcaxggkjjy27" target="_blank" class="cert-overlay-link"
+                            rel="noopener noreferrer">
                             <span>View Credentials</span>
                             <i class="fa-solid fa-arrow-right-long"></i>
                         </a>
@@ -709,7 +708,8 @@
                     <img src="portfolio_assets/AI_Fluency_CL_Certificate.webp" alt="Anthropic AI Fluency C&L"
                         width="3300" height="2550" loading="lazy" decoding="async">
                     <div class="cert-overlay">
-                        <a href="https://verify.skilljar.com/c/hasftoxptzgd" target="_blank" class="cert-overlay-link">
+                        <a href="https://verify.skilljar.com/c/hasftoxptzgd" target="_blank" class="cert-overlay-link"
+                            rel="noopener noreferrer">
                             <span>View Credentials</span>
                             <i class="fa-solid fa-arrow-right-long"></i>
                         </a>
@@ -729,7 +729,7 @@
                         alt="HackerRank SQL Intermediate" width="2481" height="1890" loading="lazy" decoding="async">
                     <div class="cert-overlay">
                         <a href="https://drive.google.com/file/d/1SzwC8ZvCaloBbZkS_fdZLePhqu-Ng8Al/view?usp=drive_link"
-                            target="_blank" class="cert-overlay-link">
+                            target="_blank" class="cert-overlay-link" rel="noopener noreferrer">
                             <span>View Credentials</span>
                             <i class="fa-solid fa-arrow-right-long"></i>
                         </a>
@@ -761,7 +761,8 @@
 
         <div class="profiles-grid">
 
-            <a href="https://linkedin.com/in/aakarsh-bibhaw" target="_blank" class="profile-card">
+            <a href="https://linkedin.com/in/aakarsh-bibhaw" target="_blank" class="profile-card"
+                rel="noopener noreferrer">
                 <div class="profile-icon">
                     <i class="fa-brands fa-linkedin" style="color: #0077b5;"></i>
                 </div>
@@ -771,7 +772,7 @@
                 </div>
             </a>
 
-            <a href="https://github.com/arshbibhaw" target="_blank" class="profile-card">
+            <a href="https://github.com/arshbibhaw" target="_blank" class="profile-card" rel="noopener noreferrer">
                 <div class="profile-icon">
                     <i class="fa-brands fa-github" style="color: #fff;"></i>
                 </div>
@@ -781,7 +782,7 @@
                 </div>
             </a>
 
-            <a href="https://leetcode.com/arshbibhaw" target="_blank" class="profile-card">
+            <a href="https://leetcode.com/arshbibhaw" target="_blank" class="profile-card" rel="noopener noreferrer">
                 <div class="profile-icon">
                     <i class="devicon-leetcode-plain colored"></i>
                 </div>
@@ -791,7 +792,7 @@
                 </div>
             </a>
 
-            <a href="https://hackerrank.com/arshbibhaw" target="_blank" class="profile-card">
+            <a href="https://hackerrank.com/arshbibhaw" target="_blank" class="profile-card" rel="noopener noreferrer">
                 <div class="profile-icon">
                     <i class="fa-brands fa-hackerrank" style="color: #2ec866;"></i>
                 </div>
@@ -846,29 +847,35 @@
                             aria-haspopup="listbox" aria-expanded="false" tabindex="0">
                             <div class="custom-select-trigger">
                                 <span class="custom-select-text placeholder">&nbsp;</span>
+                                <button type="button" class="custom-select-clear" id="clearPurposeBtn"
+                                    aria-label="Clear selected purpose" title="Clear selection">
+                                    <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+                                </button>
                                 <i class="fa-solid fa-chevron-down custom-select-arrow" aria-hidden="true"></i>
                             </div>
                             <ul class="custom-select-options" role="listbox">
-                                <li class="custom-select-option" role="option"
+                                <li id="purpose-opt-1" class="custom-select-option" role="option" aria-selected="false"
                                     data-value="Full-time / Internship Opportunity">
                                     <span class="option-indicator"></span>
                                     <span class="option-text">Full-time / Internship Opportunity</span>
                                 </li>
-                                <li class="custom-select-option" role="option"
+                                <li id="purpose-opt-2" class="custom-select-option" role="option" aria-selected="false"
                                     data-value="Project Collaboration / Freelance">
                                     <span class="option-indicator"></span>
                                     <span class="option-text">Project Collaboration / Freelance</span>
                                 </li>
-                                <li class="custom-select-option" role="option"
+                                <li id="purpose-opt-3" class="custom-select-option" role="option" aria-selected="false"
                                     data-value="Technical Advisory / Mentorship">
                                     <span class="option-indicator"></span>
                                     <span class="option-text">Technical Advisory / Mentorship</span>
                                 </li>
-                                <li class="custom-select-option" role="option" data-value="Networking / Discussion">
+                                <li id="purpose-opt-4" class="custom-select-option" role="option" aria-selected="false"
+                                    data-value="Networking / Discussion">
                                     <span class="option-indicator"></span>
                                     <span class="option-text">Networking / Discussion</span>
                                 </li>
-                                <li class="custom-select-option" role="option" data-value="Other Inquiries">
+                                <li id="purpose-opt-5" class="custom-select-option" role="option" aria-selected="false"
+                                    data-value="Other Inquiries">
                                     <span class="option-indicator"></span>
                                     <span class="option-text">Other Inquiries</span>
                                 </li>
@@ -915,11 +922,11 @@
 
             <div class="footer-socials">
                 <a href="https://linkedin.com/in/aakarsh-bibhaw" target="_blank" class="social-link linkedin"
-                    aria-label="LinkedIn"><i class="fa-brands fa-linkedin"></i></a>
-                <a href="https://github.com/arshbibhaw" target="_blank" class="social-link github"
-                    aria-label="GitHub"><i class="fa-brands fa-github"></i></a>
-                <a href="mailto:cse.arsh@gmail.com" target="_blank" class="social-link email" aria-label="Email"><i
-                        class="fa-solid fa-envelope"></i></a>
+                    aria-label="LinkedIn" rel="noopener noreferrer"><i class="fa-brands fa-linkedin"></i></a>
+                <a href="https://github.com/arshbibhaw" target="_blank" class="social-link github" aria-label="GitHub"
+                    rel="noopener noreferrer"><i class="fa-brands fa-github"></i></a>
+                <a href="mailto:cse.arsh@gmail.com" target="_blank" class="social-link email" aria-label="Email"
+                    rel="noopener noreferrer"><i class="fa-solid fa-envelope"></i></a>
             </div>
         </div>
 
@@ -943,7 +950,8 @@
             </div>
             <div class="resume-modal-actions"
                 style="margin-top: 18px; display: flex; justify-content: center; gap: 15px; flex-wrap: wrap;">
-                <a href="portfolio_assets/Aakarsh_Resume.pdf" target="_blank" download class="btn-resume">
+                <a href="portfolio_assets/Aakarsh_Resume.pdf" target="_blank" download class="btn-resume"
+                    rel="noopener noreferrer">
                     <i class="fa-solid fa-download"></i> Download PDF
                 </a>
                 <a href="portfolio_assets/Aakarsh_Resume.pdf" target="_blank" rel="noopener noreferrer"
@@ -970,12 +978,17 @@
         </div>
     </div>
 
-    <script defer src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
-    <script defer src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
-    <script defer src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    <script defer src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"
+        integrity="sha384-CI3ELBVUz9XQO+97x6nwMDPosPR5XvsxW2ua7N1Xeygeh1IxtgqtCkGfQY9WWdHu"
+        crossorigin="anonymous"></script>
+    <script defer src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"
+        integrity="sha384-d+vyQ0dYcymoP8ndq2hW7FGC50nqGdXUEgoOUGxbbkAJwZqL7h+jKN0GGgn9hFDS"
+        crossorigin="anonymous"></script>
+    <script defer src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"
+        integrity="sha384-poC0r6usQOX2Ayt/VGA+t81H6V3iN9L+Irz9iO8o+s0X20tLpzc9DOOtnKxhaQSE"
+        crossorigin="anonymous"></script>
 
     <script defer src="3d_background.js"></script>
-    <script defer src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
     <script defer src="script.js"></script>
 
     <!-- Schema.org Multi-Entity Graph (SEO, GEO & AEO) -->

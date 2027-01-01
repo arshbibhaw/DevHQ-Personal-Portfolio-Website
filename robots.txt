@@ -1,26 +1,38 @@
 # Allow search engines and modern AI search crawlers (SEO & GEO)
+# Block crawling of personal profile image across all bots
 User-agent: *
+Disallow: /portfolio_assets/Professional_Picture.webp
 Allow: /
 
+User-agent: Googlebot-Image
+Disallow: /portfolio_assets/Professional_Picture.webp
+
 User-agent: Googlebot
+Disallow: /portfolio_assets/Professional_Picture.webp
 Allow: /
 
 User-agent: Bingbot
+Disallow: /portfolio_assets/Professional_Picture.webp
 Allow: /
 
 User-agent: GPTBot
+Disallow: /portfolio_assets/Professional_Picture.webp
 Allow: /
 
 User-agent: PerplexityBot
+Disallow: /portfolio_assets/Professional_Picture.webp
 Allow: /
 
 User-agent: ClaudeBot
+Disallow: /portfolio_assets/Professional_Picture.webp
 Allow: /
 
 User-agent: Google-Extended
+Disallow: /portfolio_assets/Professional_Picture.webp
 Allow: /
 
 User-agent: Applebot
+Disallow: /portfolio_assets/Professional_Picture.webp
 Allow: /
 
 # Canonical Sitemaps & Machine-Readable Knowledge

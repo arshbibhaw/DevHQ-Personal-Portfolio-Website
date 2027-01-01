@@ -177,12 +177,12 @@ body.preloader-active .hero-buttons .btn-resume {
     padding: 12px 32px;
     font-size: 0.9rem;
     font-weight: 600;
+    font-family: inherit;
     border-radius: 50px;
     text-transform: uppercase;
     letter-spacing: 1px;
     text-decoration: none;
-
-    text-decoration: none;
+    cursor: pointer;
     transition: all 0.3s ease;
     box-shadow: 0 0 20px rgba(168, 85, 247, 0.2), inset 0 0 10px rgba(168, 85, 247, 0.1);
     display: inline-flex;
@@ -995,9 +995,9 @@ body.preloader-active .hero-buttons .btn-resume {
 }
 
 .project-link.inactive {
-    color: #6b7280;
+    color: #9ca3af;
 
-    color: #6b7280;
+    color: #9ca3af;
     cursor: not-allowed;
     pointer-events: none;
     text-decoration: none;
@@ -1310,13 +1310,6 @@ body.preloader-active .hero-buttons .btn-resume {
     box-shadow: 0 0 10px rgba(168, 85, 247, 0.12);
 }
 
-.experience-card .stealth-date {
-    background: rgba(168, 85, 247, 0.2) !important;
-    border-color: rgba(168, 85, 247, 0.5) !important;
-    color: #f3e8ff !important;
-    box-shadow: 0 0 12px rgba(168, 85, 247, 0.3);
-}
-
 .experience-date {
     font-family: 'VALORANT', sans-serif;
     color: var(--accent-purple);
@@ -1353,7 +1346,9 @@ body.preloader-active .hero-buttons .btn-resume {
     padding: 9px 8px;
     font-size: 0.82rem;
     font-weight: 600;
+    font-family: inherit;
     text-decoration: none;
+    cursor: pointer;
     white-space: nowrap;
     transition: all 0.3s cubic-bezier(0.25, 1, 0.5, 1);
     border-radius: 12px;
@@ -1391,7 +1386,7 @@ body.preloader-active .hero-buttons .btn-resume {
 
 .project-btn.inactive-btn {
     background: rgba(255, 255, 255, 0.05);
-    color: #6b7280;
+    color: #9ca3af;
     border: 1px solid rgba(255, 255, 255, 0.1);
     box-shadow: none;
     cursor: not-allowed;
@@ -1414,44 +1409,6 @@ body.preloader-active .hero-buttons .btn-resume {
     color: #d1d5db;
     font-size: 0.95rem;
     line-height: 1.6;
-}
-
-/* ── Stealth Project Card Styling ── */
-.stealth-card {
-    border-color: rgba(168, 85, 247, 0.3);
-    background: radial-gradient(circle at top right, rgba(168, 85, 247, 0.08), rgba(255, 255, 255, 0.03) 70%);
-}
-
-.stealth-tag {
-    background: rgba(168, 85, 247, 0.15) !important;
-    border-color: rgba(168, 85, 247, 0.4) !important;
-    color: #e9d5ff !important;
-}
-
-.stealth-dot {
-    width: 7px;
-    height: 7px;
-    border-radius: 50%;
-    background: #a855f7;
-    box-shadow: 0 0 8px #a855f7;
-    display: inline-block;
-    animation: stealthPulse 2s infinite ease-in-out;
-}
-
-@keyframes stealthPulse {
-
-    0%,
-    100% {
-        transform: scale(1);
-        opacity: 1;
-        box-shadow: 0 0 8px #a855f7;
-    }
-
-    50% {
-        transform: scale(1.4);
-        opacity: 0.4;
-        box-shadow: 0 0 16px #c084fc;
-    }
 }
 
 /* ── Interactive Project Mockups & Tech Chips (Certificate-Style Hover) ── */
@@ -2292,7 +2249,7 @@ body.preloader-active .hero-buttons .btn-resume {
     display: flex;
     justify-content: center;
     align-items: center;
-    color: #6b7280;
+    color: #9ca3af;
     font-size: 0.85rem;
     position: relative;
 }
@@ -2598,12 +2555,47 @@ body.preloader-active .hero-buttons .btn-resume {
 }
 
 .custom-select-text.placeholder {
-    color: #6b7280;
+    color: #9ca3af;
+}
+
+.custom-select-wrapper.has-value .custom-select-trigger {
+    padding-right: 58px;
+}
+
+.custom-select-clear {
+    display: none;
+    position: absolute;
+    right: 22px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    background: rgba(255, 255, 255, 0.06);
+    color: #9ca3af;
+    font-size: 0.72rem;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    padding: 0;
+    transition: all 0.2s ease;
+    z-index: 2;
+}
+
+.custom-select-wrapper.has-value .custom-select-clear {
+    display: inline-flex;
+}
+
+.custom-select-clear:hover {
+    background: rgba(168, 85, 247, 0.25);
+    border-color: var(--accent-purple);
+    color: #fff;
 }
 
 .custom-select-arrow {
     font-size: 1rem;
-    color: #6b7280;
+    color: #9ca3af;
     transition: transform 0.4s cubic-bezier(0.2, 0.8, 0.2, 1), color 0.3s ease;
     position: absolute;
     right: 0;
@@ -2738,7 +2730,7 @@ body.preloader-active .hero-buttons .btn-resume {
 /* Dynamic Typewriter Placeholder Styling */
 .form-group input::placeholder,
 .form-group textarea::placeholder {
-    color: #6b7280;
+    color: #9ca3af;
     opacity: 0.85;
     font-family: 'Inter', sans-serif;
     font-size: 1.02rem;
@@ -3589,4 +3581,43 @@ body.preloader-active .hero-buttons .btn-resume {
     .cursor-dot {
         display: none !important;
     }
+}
+
+/* ── WCAG 2.4.1 Skip Link & 2.4.7 Focus-Visible Indicators ── */
+.skip-link {
+    position: fixed;
+    top: -100px;
+    left: 16px;
+    z-index: 100000;
+    background: #120c24;
+    color: #fff;
+    border: 2px solid var(--accent-purple);
+    padding: 10px 18px;
+    border-radius: 999px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    text-decoration: none;
+    box-shadow: 0 0 24px rgba(168, 85, 247, 0.55);
+    transition: top 0.2s ease;
+}
+
+.skip-link:focus-visible {
+    top: 16px;
+    outline: none;
+}
+
+.nav-link:focus-visible,
+.btn-resume:focus-visible,
+.project-btn:focus-visible,
+.project-mockup:focus-visible,
+.filter-btn:focus-visible,
+.profile-card:focus-visible,
+.social-link:focus-visible,
+.back-to-top:focus-visible,
+.custom-select-wrapper:focus-visible,
+.custom-select-clear:focus-visible,
+.cert-overlay-link:focus-visible,
+.footer-nav-links li a:focus-visible {
+    outline: 2px solid var(--accent-purple);
+    outline-offset: 3px;
 }
